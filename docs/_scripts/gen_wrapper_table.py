@@ -76,11 +76,11 @@ if __name__ == "__main__":
     page = generate_page()
 
     if "--check" in sys.argv:
-        with open(TABLE_FILENAME) as file:
+        with open(TABLE_FILENAME, encoding="utf-8") as file:
             if file.read() != page:
                 sys.exit(
                     f"{TABLE_FILENAME} is out of date, run `python docs/_scripts/gen_wrapper_table.py` to update it."
                 )
     else:
-        with open(TABLE_FILENAME, "w") as file:
+        with open(TABLE_FILENAME, "w", encoding="utf-8") as file:
             file.write(page)

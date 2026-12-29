@@ -5,7 +5,7 @@ if __name__ == "__main__":
         print("Provide a path")
     filePath = sys.argv[1]
 
-    with open(filePath, "r+") as fp:
+    with open(filePath, "r+", encoding="utf-8") as fp:
         content = fp.read()
         content = content.replace('href="../', 'href="/').replace('src="../', 'src="/')
         fp.seek(0)

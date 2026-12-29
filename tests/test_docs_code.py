@@ -32,7 +32,7 @@ CODE_BLOCK_PATTERN = re.compile(
 
 def get_code_blocks(page: pathlib.Path) -> list[tuple[int, str]]:
     """Returns the line number and code of each ```python block that is not skipped."""
-    text = page.read_text()
+    text = page.read_text(encoding="utf-8")
     return [
         (text.count("\n", 0, match.start("code")) + 1, match.group("code"))
         for match in CODE_BLOCK_PATTERN.finditer(text)
@@ -81,7 +81,7 @@ def test_docs_code(page: pathlib.Path, tmp_path, monkeypatch):
 def test_skip_marker_is_used_before_code_blocks():
     """Checks that every skip marker is directly before a ```python block, such that it is not silently ignored."""
     for page in DOC_PAGES:
-        lines = page.read_text().splitlines()
+        lines = page.read_text(encoding="utf-8").splitlines()
         for i, line in enumerate(lines):
             if line.strip() == SKIP_MARKER:
                 assert i + 1 < len(lines) and lines[i + 1] == "```python", (
@@ -97,7 +97,7 @@ def test_wrapper_table_is_up_to_date():
     gen_wrapper_table = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen_wrapper_table)
 
-    assert (DOCS_DIR / "api" / "wrappers" / "table.md").read_text() == (
+    assert (DOCS_DIR / "api" / "wrappers" / "table.md").read_text(encoding="utf-8") == (
         gen_wrapper_table.generate_page()
     ), (
         "The wrapper table is out of date, run `python docs/_scripts/gen_wrapper_table.py` to update it."
